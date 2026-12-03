@@ -1,16 +1,16 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--paper:#f2ede3;--ink:#111;--or:#ff5a1f;--line:#d8d0c0}
+:root{--paper:#151715;--ink:#f2f2ee;--or:#c8f564;--line:#262926}
 body{width:720px;height:1280px;overflow:hidden;background:var(--paper);font-family:'Inter','Arial',sans-serif;font-weight:900;color:var(--ink);position:relative}
 #bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.55}
 .abs{position:absolute}
 #brand{left:0;right:0;top:44px;text-align:center;font:700 20px/1 'JetBrains Mono',monospace;letter-spacing:.35em}
-#brand b{background:var(--ink);color:var(--paper);padding:6px 10px;margin-right:8px;letter-spacing:.1em}
+#brand b{background:var(--or);color:#151715;padding:6px 10px;margin-right:8px;letter-spacing:.1em}
 #bar{left:0;top:0;height:10px;background:var(--or);width:0}
 #title{left:40px;right:40px;top:130px;font-size:50px;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
 #title em{font-style:normal;color:var(--or)}
 #count{right:40px;top:96px;font:700 22px 'JetBrains Mono',monospace}
-.row{left:40px;right:40px;height:118px;background:#fff;border:3px solid var(--ink);display:flex;align-items:center;padding:0 22px;gap:22px;box-shadow:8px 8px 0 var(--ink)}
+.row{left:40px;right:40px;height:118px;background:#212421;border:3px solid #3a3e3a;display:flex;align-items:center;padding:0 22px;gap:22px;box-shadow:8px 8px 0 #000}
 .num{font-size:54px;color:var(--or);width:70px}
 .ic{width:84px;height:64px;flex:none}
 .txt h3{font-size:30px;text-transform:uppercase;line-height:1}
@@ -19,7 +19,7 @@ body{width:720px;height:1280px;overflow:hidden;background:var(--paper);font-fami
 #big em{font-style:normal;color:var(--or)}
 #sub{left:40px;right:40px;font-size:34px;line-height:1.15;text-transform:uppercase}
 #photo{inset:0;background:var(--ink)}
-#cta{left:40px;right:40px;top:380px;background:var(--or);border:4px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:44px 32px;text-align:center}
+#cta{color:#151715;left:40px;right:40px;top:380px;background:var(--or);border:4px solid var(--ink);box-shadow:12px 12px 0 #000;border-color:#f2f2ee;padding:44px 32px;text-align:center}
 #cta small{font:700 22px 'JetBrains Mono',monospace;letter-spacing:.3em}
 #cta h1{font-size:78px;line-height:1;margin:14px 0 18px}
 #cta p{font:700 26px Inter,sans-serif}
@@ -40,9 +40,9 @@ svg *{stroke:var(--ink);stroke-width:3;fill:none;stroke-linejoin:round}
 const items=[
 ["Flat Sketches","Front + Back",'<svg class="ic" viewBox="0 0 84 64"><path d="M6 14l12-6 6 5h8l6-5 12 6-5 12-6-3v30H17V23l-6 3z"/><path d="M52 14l12-6 6 5h8" /></svg>'],
 ["Dimensions + Specs","Every Size",'<svg class="ic" viewBox="0 0 84 64"><rect x="6" y="6" width="72" height="52"/><path d="M6 19h72M6 32h72M6 45h72M30 6v52M54 6v52"/></svg>'],
-["Fabric Details","Composition · Weight · Colour",'<svg class="ic" viewBox="0 0 84 64"><rect x="6" y="6" width="72" height="52" fill="#ff5a1f"/><path d="M6 18l72 0M6 30l72 0M6 42l72 0M18 6v52M36 6v52M54 6v52M66 6v52"/></svg>'],
-["Labels + Markings","Neck · Care · Placement",'<svg class="ic" viewBox="0 0 84 64"><rect x="10" y="16" width="64" height="32" fill="#111"/><path d="M24 32h36" style="stroke:#f2ede3"/></svg>'],
-["Printing","Artwork · Size · Placement",'<svg class="ic" viewBox="0 0 84 64"><path d="M22 6l10 6h20l10-6 14 12-8 10-6-4v32H22V24l-6 4-8-10z"/><rect x="32" y="26" width="20" height="16" fill="#ff5a1f"/></svg>'],
+["Fabric Details","Composition · Weight · Colour",'<svg class="ic" viewBox="0 0 84 64"><rect x="6" y="6" width="72" height="52" fill="#c8f564"/><path d="M6 18l72 0M6 30l72 0M6 42l72 0M18 6v52M36 6v52M54 6v52M66 6v52"/></svg>'],
+["Labels + Markings","Neck · Care · Placement",'<svg class="ic" viewBox="0 0 84 64"><rect x="10" y="16" width="64" height="32" fill="#c8f564"/><path d="M24 32h36" style="stroke:#151715"/></svg>'],
+["Printing","Artwork · Size · Placement",'<svg class="ic" viewBox="0 0 84 64"><path d="M22 6l10 6h20l10-6 14 12-8 10-6-4v32H22V24l-6 4-8-10z"/><rect x="32" y="26" width="20" height="16" fill="#c8f564"/></svg>'],
 ["Construction","Stitching · Seams · Trims",'<svg class="ic" viewBox="0 0 84 64"><path d="M6 14h72M6 26h72M6 38h72M6 50h72" stroke-dasharray="8 5"/></svg>']];
 const rows=document.getElementById('rows');
 items.forEach((it,i)=>{const d=document.createElement('div');d.className='row abs';d.style.top=(300+i*136)+'px';
@@ -69,13 +69,13 @@ $('count').style.opacity=t>=T0&&t<28?1:0;
  const tilt=(1-inn)*40;
  r.style.opacity=(t<s?slotIn*0.28:1)*out*(t>28?1:1);
  r.style.transform=`translateX(${t<s?(1-slotIn)*60:(1-inn)*0}px)`;
- r.style.background=(t>=s&&t<s+D)?'#fff':(t>=s?'#fff':'#e9e3d6');
- r.style.borderColor=(t>=s&&t<s+D)?'#ff5a1f':'#111';
+ r.style.background=(t>=s&&t<s+D)?'#212421':(t>=s?'#212421':'#191b19');
+ r.style.borderColor=(t>=s&&t<s+D)?'#c8f564':'#3a3e3a';
  r.querySelector('.num').style.opacity=t>=s?1:0.2;
  r.querySelector('.ic').style.opacity=t>=s?1:0;
  r.querySelector('h3').style.opacity=t>=s?1:0;
  r.querySelector('p').style.opacity=t>=s?1:0;
- r.style.boxShadow=(t>=s&&t<s+D)?'8px 8px 0 #ff5a1f':'8px 8px 0 #111';
+ r.style.boxShadow=(t>=s&&t<s+D)?'8px 8px 0 #c8f564':'8px 8px 0 #000';
  if(t<s){r.querySelector('.txt h3').textContent='?'}else r.querySelector('.txt h3').textContent=items[i][0];
 });
 // title leaves at 3.5 -> big caption below rows? keep layout: caption area below rows
@@ -85,17 +85,17 @@ big.style.top='1140px';big.style.fontSize='44px';
 let cap='';
 if(t>=T0&&t<28){const i=Math.min(5,Math.floor((t-T0)/D));cap=items[i][0]+'';big.innerHTML=`<em>0${i+1}</em> ${items[i][0]}`;const ph=((t-T0)%D);show(big,prog(ph,0,.4)*(ph>D-.4?1-(ph-(D-.4))/.4:1),(1-prog(ph,0,.4))*20)}
 else if(t>=28&&t<31.5){big.style.top='110px';big.style.fontSize='84px';big.innerHTML='Miss one,';show(big,prog(t,28.6,.5),0);
- sub.style.top='300px';sub.innerHTML='<span style="color:#ff5a1f;font-size:56px;line-height:1.05">and your factory guesses.</span>';show(sub,prog(t,29.6,.5),0)}
+ sub.style.top='300px';sub.innerHTML='<span style="color:#c8f564;font-size:56px;line-height:1.05">and your factory guesses.</span>';show(sub,prog(t,29.6,.5),0)}
 else{big.style.opacity=0;sub.style.opacity=0}
 // miss-one stage: hide rows behind, show them fading
-if(t>=28&&t<31.5){[...rows.children].forEach((r,i)=>{r.style.opacity=(1-prog(t,31,.4))*.25;r.style.transform='scale(.9)'})}
+if(t>=28&&t<31.5){[...rows.children].forEach((r,i)=>{r.style.opacity=(1-prog(t,31,.4))*.07;r.style.transform='scale(.9)'})}
 if(t>=28&&t<31.5)$('title').style.opacity=0;
 if(t>=31.5)[...rows.children].forEach(r=>r.style.opacity=0);
 // no tech pack
 const np=t>=31.5&&t<37;
 if(np){const p=prog(t,31.5,.5)*(1-prog(t,36.5,.5));
  big.style.top='300px';big.style.fontSize='72px';big.innerHTML='No tech pack <em>yet?</em>';show(big,p,(1-p)*20);
- sub.style.top='560px';sub.innerHTML='Send a sketch or a photo.<br><span style="color:#ff5a1f">We build the spec with you.</span>';show(sub,prog(t,32.8,.5)*(1-prog(t,36.5,.5)),0)}
+ sub.style.top='560px';sub.innerHTML='Send a sketch or a photo.<br><span style="color:#c8f564">We build the spec with you.</span>';show(sub,prog(t,32.8,.5)*(1-prog(t,36.5,.5)),0)}
 // cta
 const c=t>=37?prog(t,37,.6):0;
 show($('cta'),c,(1-c)*50);
