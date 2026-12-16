@@ -217,6 +217,7 @@ class GHS_CRM_Customers_Page {
 		echo '<h2>' . esc_html( $c->company ?: $c->email ) . '</h2>';
 		echo '<p><strong>Source:</strong> ' . esc_html( GHS_CRM_Customers::SOURCES[ $c->source ] ?? $c->source ) . ' &nbsp; <strong>Owner:</strong> ' . esc_html( $c->owner ) . ' &nbsp; <strong>Status:</strong> ' . esc_html( $c->status ) . ' &nbsp; <strong>Tags:</strong> ' . esc_html( $c->tags ) . '</p>';
 		echo '<p>' . esc_html( trim( $c->contact_name . ' | ' . $c->email . ' | ' . $c->phone . ' | ' . $c->city . ' ' . $c->country, ' |' ) ) . ' | ' . esc_html( $c->website ) . '</p>';
+		echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=ghs-crm-pipeline&new=1&customer=' . (int) $id ) ) . '">+ Add deal for this customer</a></p>';
 		echo '<h3>Add note / call</h3>';
 		?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

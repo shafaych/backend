@@ -21,6 +21,11 @@ class GHS_CRM_DB {
 		return $wpdb->prefix . 'ghs_crm_timeline';
 	}
 
+	public static function table_deals() {
+		global $wpdb;
+		return $wpdb->prefix . 'ghs_crm_deals';
+	}
+
 	public static function maybe_install() {
 		if ( get_option( 'ghs_crm_db_version' ) === GHS_CRM_DB_VERSION ) {
 			return;
@@ -70,6 +75,22 @@ class GHS_CRM_DB {
 			created_by bigint(20) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id),
 			KEY customer_id (customer_id)
+		) {$charset};" );
+		$d = self::table_deals();
+		dbDelta( "CREATE TABLE {$d} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			customer_id bigint(20) unsigned NOT NULL,
+			products varchar(255) NOT NULL DEFAULT '',
+			quantity int(11) NOT NULL DEFAULT 0,
+			value_usd decimal(12,2) NOT NULL DEFAULT 0,
+			expected_close date DEFAULT NULL,
+			owner varchar(32) NOT NULL DEFAULT 'Shafay',
+			stage varchar(32) NOT NULL DEFAULT 'new_inquiry',
+			created_at datetime NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY customer_id (customer_id),
+			KEY stage (stage)
 		) {$charset};" );
 		update_option( 'ghs_crm_db_version', GHS_CRM_DB_VERSION );
 	}

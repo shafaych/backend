@@ -13,12 +13,13 @@ if ( defined( 'GHS_CRM_LOADED' ) ) {
 }
 define( 'GHS_CRM_LOADED', true );
 define( 'GHS_CRM_DIR', __DIR__ . '/' );
-define( 'GHS_CRM_DB_VERSION', '2' );
+define( 'GHS_CRM_DB_VERSION', '3' );
 
 require_once GHS_CRM_DIR . 'class-ghs-crm-db.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-knowledge.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-customers.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-sync.php';
+require_once GHS_CRM_DIR . 'class-ghs-crm-pipeline.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-admin.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-customers-page.php';
 
@@ -39,3 +40,6 @@ add_action( 'init', function () {
 		wp_schedule_event( time() + 300, 'hourly', 'ghs_crm_hourly_sync' );
 	}
 } );
+
+add_action( 'admin_post_ghs_crm_save_deal', array( 'GHS_CRM_Pipeline', 'handle_save' ) );
+add_action( 'wp_ajax_ghs_crm_move_deal', array( 'GHS_CRM_Pipeline', 'ajax_move' ) );
