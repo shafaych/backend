@@ -1,0 +1,63 @@
+GHS SMART CRM - SETUP GUIDE (for non-coders)
+============================================
+
+STEP 1 - INSTALL
+  WordPress admin > Plugins > Add New > Upload Plugin > choose ghs-smart-crm.zip > Install Now > Activate.
+  A new menu "GHS Smart CRM" appears on the left.
+
+STEP 2 - ENABLE THE "IMAP" PHP EXTENSION (needed to read email)
+  Hostinger hPanel > Websites > Manage > Advanced > PHP Configuration > PHP Extensions.
+  Tick "imap" > Save.  (Dashboard page of the plugin shows a green tick when it works.)
+
+STEP 3 - FILL THE KNOWLEDGE BASE
+  GHS Smart CRM > Knowledge Base. Write products, MOQ, sample fee/time, production time,
+  shipping, payment terms, FAQs. The AI can ONLY use what you write here. Save.
+
+STEP 4 - SETTINGS
+  GHS Smart CRM > Settings:
+   1. Paste your OpenAI API key (platform.openai.com/api-keys).
+   2. IMAP: server imap.hostinger.com, port 993, your full email address + password.
+   3. SMTP: smtp.hostinger.com, port 465 (leave username/password blank to reuse the above).
+   4. Keep "Approval mode" ON. Optionally enable auto-send for MOQ / sample time / production time.
+   5. Save, then click the three "Test" buttons. Each should say "Connected" / "sent".
+  "Only read emails from this date" is set to your install day, so old mail is not answered.
+
+STEP 5 - REAL CRON JOB (check email every 5 minutes)
+  WP-Cron only runs when visitors open your site. For reliable 5-minute checks:
+   a) Hostinger hPanel > Websites > Manage > Advanced > Cron Jobs.
+   b) Choose type "Custom". Set the schedule to every 5 minutes (*/5 * * * *).
+   c) Command: copy the exact "curl ..." line shown at the bottom of the Settings page
+      (it contains your private secret key).
+   d) Save.
+  Optional (stops duplicate WP-Cron runs): add this line to wp-config.php, above
+  "That's all, stop editing":   define('DISABLE_WP_CRON', true);
+  and add a second Hostinger cron job (every 5 min):
+      curl -s "https://ghscustomgear.com/wp-cron.php?doing_wp_cron" > /dev/null 2>&1
+
+STEP 6 - WEBSITE FORMS
+  Contact Form 7, WPForms, Elementor Pro forms and Fluent Forms are captured automatically
+  (the form needs an Email field). No form plugin? Put the shortcode [ghs_contact_form] on a page.
+
+DAILY USE
+  Dashboard: customers per stage, drafts waiting, follow-ups due today, Needs Human.
+  Inbox > Drafts to review: open, edit, press "Send now".
+  Inbox > Needs Human: the AI could not answer from the Knowledge Base - write your own reply.
+  Customers: change stage, add notes, see all messages, send a new email.
+
+FOLLOW-UPS
+  If a customer in New Inquiry / Quote Sent / Sample Order does not reply for X days
+  (default 4) after your email, a follow-up DRAFT is created (max 2). They are never auto-sent.
+  A customer reply resets the counter.
+
+LATER - GHS BUYER HUNTER
+  From the Buyer Hunter plugin, add each found buyer with this one line:
+      do_action( 'ghs_crm_add_lead', array(
+          'name'=>$name, 'email'=>$email, 'company'=>$company,
+          'country'=>$country, 'notes'=>'Found by Buyer Hunter', 'source'=>'Buyer Hunter' ) );
+  The buyer appears in Customers as "New Inquiry". No email is sent to them automatically.
+
+NOTES
+  - Passwords and the API key are stored encrypted. If you change the security keys (salts)
+    in wp-config.php, re-enter the passwords.
+  - The plugin reads mail read-only: it never deletes or moves your emails.
+  - Sent emails are visible in the CRM. Tick "Send me a copy" to also see them in webmail.
