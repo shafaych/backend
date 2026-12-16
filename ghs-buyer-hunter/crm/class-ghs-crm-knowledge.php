@@ -47,7 +47,7 @@ Compression wear: from USD 12 per piece
 T-shirts and polos: from USD 10 per piece",
 			'fabrics'    => 'Performance polyester and mesh constructions (for example breathable polyester for soccer, performance mesh for basketball). Exact fabric is discussed for each project.',
 			'printing'   => 'Full-color sublimation printing, screen printing, embroidery and patches, cut-and-sew manufacturing.',
-			'shipping'   => 'Worldwide door-to-door shipping by DHL or FedEx, with a tracking ID on dispatch. Shipping cost is shared in the quote. Import duties in the buyer's country are not included unless agreed in writing.',
+			'shipping'   => 'Worldwide door-to-door shipping by DHL or FedEx, with a tracking ID on dispatch. Shipping cost is shared in the quote. Import duties in the buyer country are not included unless agreed in writing.',
 			'payment'    => 'Bulk production: 30% advance to start, 70% when the order is ready to ship. Payment terms are confirmed in writing with the quote.',
 			'sizes'      => '',
 			'customize'  => 'Own designs, artwork or reference images; fabrics and colours; panel design; sublimation graphic placement; embroidery and patches; player names and numbers; team crests, sponsor artwork and private-label branding; woven labels, neck labels, hangtags and packaging; several products can be mixed in one order.',
