@@ -36,6 +36,16 @@ class GHS_CRM_DB {
 		return $wpdb->prefix . 'ghs_crm_orders';
 	}
 
+	public static function table_messages() {
+		global $wpdb;
+		return $wpdb->prefix . 'ghs_crm_messages';
+	}
+
+	public static function table_drafts() {
+		global $wpdb;
+		return $wpdb->prefix . 'ghs_crm_drafts';
+	}
+
 	public static function maybe_install() {
 		if ( get_option( 'ghs_crm_db_version' ) === GHS_CRM_DB_VERSION ) {
 			return;
@@ -136,6 +146,41 @@ class GHS_CRM_DB {
 			updated_at datetime NOT NULL,
 			PRIMARY KEY  (id),
 			KEY customer_id (customer_id),
+			KEY status (status)
+		) {$charset};" );
+		$m = self::table_messages();
+		dbDelta( "CREATE TABLE {$m} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			customer_id bigint(20) unsigned NOT NULL,
+			direction varchar(3) NOT NULL DEFAULT 'in',
+			subject varchar(255) NOT NULL DEFAULT '',
+			body longtext NOT NULL,
+			message_id varchar(255) NOT NULL DEFAULT '',
+			source_ref varchar(100) NOT NULL DEFAULT '',
+			intent varchar(32) NOT NULL DEFAULT '',
+			suggested_stage varchar(32) NOT NULL DEFAULT '',
+			ai_state varchar(12) NOT NULL DEFAULT 'pending',
+			ai_error varchar(255) NOT NULL DEFAULT '',
+			status varchar(12) NOT NULL DEFAULT 'new',
+			created_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY customer_id (customer_id),
+			KEY source_ref (source_ref),
+			KEY status (status)
+		) {$charset};" );
+		$dr = self::table_drafts();
+		dbDelta( "CREATE TABLE {$dr} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			message_id bigint(20) unsigned NOT NULL,
+			customer_id bigint(20) unsigned NOT NULL,
+			subject varchar(255) NOT NULL DEFAULT '',
+			body longtext NOT NULL,
+			internal_note text NOT NULL,
+			status varchar(12) NOT NULL DEFAULT 'draft',
+			created_at datetime NOT NULL,
+			sent_at datetime DEFAULT NULL,
+			PRIMARY KEY  (id),
+			KEY message_id (message_id),
 			KEY status (status)
 		) {$charset};" );
 		update_option( 'ghs_crm_db_version', GHS_CRM_DB_VERSION );

@@ -13,7 +13,7 @@ if ( defined( 'GHS_CRM_LOADED' ) ) {
 }
 define( 'GHS_CRM_LOADED', true );
 define( 'GHS_CRM_DIR', __DIR__ . '/' );
-define( 'GHS_CRM_DB_VERSION', '4' );
+define( 'GHS_CRM_DB_VERSION', '5' );
 
 require_once GHS_CRM_DIR . 'class-ghs-crm-db.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-knowledge.php';
@@ -22,6 +22,8 @@ require_once GHS_CRM_DIR . 'class-ghs-crm-sync.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-pipeline.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-quotes.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-quotes-page.php';
+require_once GHS_CRM_DIR . 'class-ghs-crm-inbox.php';
+require_once GHS_CRM_DIR . 'class-ghs-crm-inbox-page.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-admin.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-customers-page.php';
 
@@ -51,3 +53,25 @@ add_action( 'admin_post_ghs_crm_quote_action', array( 'GHS_CRM_Quotes_Page', 'ha
 add_action( 'admin_post_ghs_crm_quote_pdf', array( 'GHS_CRM_Quotes_Page', 'handle_pdf' ) );
 add_action( 'admin_post_ghs_crm_save_order', array( 'GHS_CRM_Quotes_Page', 'handle_save_order' ) );
 add_action( 'admin_post_ghs_crm_save_logo', array( 'GHS_CRM_Quotes_Page', 'handle_logo' ) );
+
+add_action( 'admin_post_ghs_crm_inbox_action', array( 'GHS_CRM_Inbox_Page', 'handle_action' ) );
+add_action( 'admin_post_ghs_crm_inbox_settings', array( 'GHS_CRM_Inbox_Page', 'handle_settings' ) );
+
+// Har 15 minute mein naye replies check (sirf CRM ka apna cron; Buyer Hunter ka cron nahi chhua jata).
+add_filter( 'cron_schedules', function ( $s ) {
+	$s['ghs_crm_15min'] = array( 'interval' => 900, 'display' => 'Every 15 minutes (GHS CRM)' );
+	return $s;
+} );
+add_action( 'ghs_crm_replies_sync', array( 'GHS_CRM_Inbox', 'run' ) );
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'ghs_crm_replies_sync' ) ) {
+		wp_schedule_event( time() + 600, 'ghs_crm_15min', 'ghs_crm_replies_sync' );
+	}
+} );
+
+/** Buyer Hunter ke follow-up/autopilot code se is function ko check kiya ja sakta hai. */
+function ghs_crm_is_blocked( $email ) {
+	global $wpdb;
+	$s = $wpdb->get_var( $wpdb->prepare( 'SELECT status FROM ' . GHS_CRM_DB::table_customers() . ' WHERE email = %s LIMIT 1', strtolower( (string) $email ) ) );
+	return in_array( $s, array( 'unsubscribed', 'lost' ), true );
+}
