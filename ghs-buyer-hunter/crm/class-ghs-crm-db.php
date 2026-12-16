@@ -26,6 +26,16 @@ class GHS_CRM_DB {
 		return $wpdb->prefix . 'ghs_crm_deals';
 	}
 
+	public static function table_quotes() {
+		global $wpdb;
+		return $wpdb->prefix . 'ghs_crm_quotes';
+	}
+
+	public static function table_orders() {
+		global $wpdb;
+		return $wpdb->prefix . 'ghs_crm_orders';
+	}
+
 	public static function maybe_install() {
 		if ( get_option( 'ghs_crm_db_version' ) === GHS_CRM_DB_VERSION ) {
 			return;
@@ -91,6 +101,42 @@ class GHS_CRM_DB {
 			PRIMARY KEY  (id),
 			KEY customer_id (customer_id),
 			KEY stage (stage)
+		) {$charset};" );
+		$q = self::table_quotes();
+		dbDelta( "CREATE TABLE {$q} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			customer_id bigint(20) unsigned NOT NULL,
+			deal_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			items longtext NOT NULL,
+			shipping decimal(12,2) NOT NULL DEFAULT 0,
+			total decimal(12,2) NOT NULL DEFAULT 0,
+			valid_until date DEFAULT NULL,
+			notes text NOT NULL,
+			status varchar(20) NOT NULL DEFAULT 'draft',
+			sent_at datetime DEFAULT NULL,
+			created_at datetime NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY customer_id (customer_id),
+			KEY status (status)
+		) {$charset};" );
+		$o = self::table_orders();
+		dbDelta( "CREATE TABLE {$o} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			quote_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			customer_id bigint(20) unsigned NOT NULL,
+			deal_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			total decimal(12,2) NOT NULL DEFAULT 0,
+			order_date date DEFAULT NULL,
+			production_start date DEFAULT NULL,
+			delivery_date date DEFAULT NULL,
+			status varchar(20) NOT NULL DEFAULT 'confirmed',
+			payment_status varchar(20) NOT NULL DEFAULT 'unpaid',
+			created_at datetime NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY customer_id (customer_id),
+			KEY status (status)
 		) {$charset};" );
 		update_option( 'ghs_crm_db_version', GHS_CRM_DB_VERSION );
 	}

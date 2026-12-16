@@ -12,6 +12,8 @@ class GHS_CRM_Admin {
 		add_submenu_page( 'ghs-crm', 'Company Info', 'Company Info', self::CAP, 'ghs-crm', array( __CLASS__, 'page_company_info' ) );
 		add_submenu_page( 'ghs-crm', 'Customers', 'Customers', self::CAP, 'ghs-crm-customers', array( 'GHS_CRM_Customers_Page', 'render' ) );
 		add_submenu_page( 'ghs-crm', 'Pipeline', 'Pipeline', self::CAP, 'ghs-crm-pipeline', array( 'GHS_CRM_Pipeline', 'render' ) );
+		add_submenu_page( 'ghs-crm', 'Quotes', 'Quotes', self::CAP, 'ghs-crm-quotes', array( 'GHS_CRM_Quotes_Page', 'render_quotes' ) );
+		add_submenu_page( 'ghs-crm', 'Orders', 'Orders', self::CAP, 'ghs-crm-orders', array( 'GHS_CRM_Quotes_Page', 'render_orders' ) );
 	}
 
 	public static function handle_save() {
