@@ -13,7 +13,7 @@ if ( defined( 'GHS_CRM_LOADED' ) ) {
 }
 define( 'GHS_CRM_LOADED', true );
 define( 'GHS_CRM_DIR', __DIR__ . '/' );
-define( 'GHS_CRM_DB_VERSION', '6' );
+define( 'GHS_CRM_DB_VERSION', '7' );
 
 require_once GHS_CRM_DIR . 'class-ghs-crm-db.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-knowledge.php';
@@ -26,6 +26,7 @@ require_once GHS_CRM_DIR . 'class-ghs-crm-inbox.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-inbox-page.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-tasks.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-tasks-page.php';
+require_once GHS_CRM_DIR . 'class-ghs-crm-dashboard.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-admin.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-customers-page.php';
 

@@ -8,8 +8,9 @@ class GHS_CRM_Admin {
 	const CAP = 'manage_options'; // Sirf admins.
 
 	public static function register_menu() {
-		add_menu_page( 'GHS CRM', 'CRM', self::CAP, 'ghs-crm', array( __CLASS__, 'page_company_info' ), 'dashicons-groups', 58 );
-		add_submenu_page( 'ghs-crm', 'Company Info', 'Company Info', self::CAP, 'ghs-crm', array( __CLASS__, 'page_company_info' ) );
+		add_menu_page( 'GHS CRM', 'CRM', self::CAP, 'ghs-crm', array( 'GHS_CRM_Dashboard', 'render' ), 'dashicons-groups', 58 );
+		add_submenu_page( 'ghs-crm', 'Dashboard', 'Dashboard', self::CAP, 'ghs-crm', array( 'GHS_CRM_Dashboard', 'render' ) );
+		add_submenu_page( 'ghs-crm', 'Company Info', 'Company Info', self::CAP, 'ghs-crm-company', array( __CLASS__, 'page_company_info' ) );
 		add_submenu_page( 'ghs-crm', 'Customers', 'Customers', self::CAP, 'ghs-crm-customers', array( 'GHS_CRM_Customers_Page', 'render' ) );
 		add_submenu_page( 'ghs-crm', 'Pipeline', 'Pipeline', self::CAP, 'ghs-crm-pipeline', array( 'GHS_CRM_Pipeline', 'render' ) );
 		add_submenu_page( 'ghs-crm', 'Quotes', 'Quotes', self::CAP, 'ghs-crm-quotes', array( 'GHS_CRM_Quotes_Page', 'render_quotes' ) );
@@ -24,7 +25,7 @@ class GHS_CRM_Admin {
 		}
 		check_admin_referer( 'ghs_crm_save_kb', 'ghs_crm_nonce' );
 		GHS_CRM_Knowledge::save_from_post( $_POST ); // phpcs:ignore -- sanitized per field inside.
-		wp_safe_redirect( add_query_arg( array( 'page' => 'ghs-crm', 'saved' => 1 ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'ghs-crm-company', 'saved' => 1 ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
