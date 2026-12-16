@@ -156,7 +156,7 @@ class GHS_CRM_Inbox {
 		}
 		$subject = $m['subject'] ? sanitize_text_field( (string) $r[ $m['subject'] ] ) : '';
 		$body    = sanitize_textarea_field( wp_strip_all_tags( (string) $r[ $m['body'] ] ) );
-		$date    = $m['date'] ? gmdate( 'Y-m-d H:i:s', (int) strtotime( (string) $r[ $m['date'] ] ) ?: time() ) : current_time( 'mysql' );
+		$date    = $m['date'] ? get_date_from_gmt( gmdate( 'Y-m-d H:i:s', (int) strtotime( (string) $r[ $m['date'] ] ) ?: time() ) ) : current_time( 'mysql' );
 		$wpdb->insert( $mt, array(
 			'customer_id' => $cid,
 			'direction'   => 'in',

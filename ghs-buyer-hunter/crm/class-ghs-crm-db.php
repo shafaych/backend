@@ -46,6 +46,11 @@ class GHS_CRM_DB {
 		return $wpdb->prefix . 'ghs_crm_drafts';
 	}
 
+	public static function table_tasks() {
+		global $wpdb;
+		return $wpdb->prefix . 'ghs_crm_tasks';
+	}
+
 	public static function maybe_install() {
 		if ( get_option( 'ghs_crm_db_version' ) === GHS_CRM_DB_VERSION ) {
 			return;
@@ -182,6 +187,22 @@ class GHS_CRM_DB {
 			PRIMARY KEY  (id),
 			KEY message_id (message_id),
 			KEY status (status)
+		) {$charset};" );
+		$tk = self::table_tasks();
+		dbDelta( "CREATE TABLE {$tk} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			customer_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			title varchar(255) NOT NULL DEFAULT '',
+			note text NOT NULL,
+			due_date date NOT NULL,
+			owner varchar(32) NOT NULL DEFAULT 'Shafay',
+			status varchar(8) NOT NULL DEFAULT 'open',
+			auto_key varchar(64) NOT NULL DEFAULT '',
+			created_at datetime NOT NULL,
+			done_at datetime DEFAULT NULL,
+			PRIMARY KEY  (id),
+			KEY status_due (status, due_date),
+			KEY auto_key (auto_key)
 		) {$charset};" );
 		update_option( 'ghs_crm_db_version', GHS_CRM_DB_VERSION );
 	}

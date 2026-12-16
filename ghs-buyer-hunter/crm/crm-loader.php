@@ -13,7 +13,7 @@ if ( defined( 'GHS_CRM_LOADED' ) ) {
 }
 define( 'GHS_CRM_LOADED', true );
 define( 'GHS_CRM_DIR', __DIR__ . '/' );
-define( 'GHS_CRM_DB_VERSION', '5' );
+define( 'GHS_CRM_DB_VERSION', '6' );
 
 require_once GHS_CRM_DIR . 'class-ghs-crm-db.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-knowledge.php';
@@ -24,6 +24,8 @@ require_once GHS_CRM_DIR . 'class-ghs-crm-quotes.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-quotes-page.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-inbox.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-inbox-page.php';
+require_once GHS_CRM_DIR . 'class-ghs-crm-tasks.php';
+require_once GHS_CRM_DIR . 'class-ghs-crm-tasks-page.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-admin.php';
 require_once GHS_CRM_DIR . 'class-ghs-crm-customers-page.php';
 
@@ -75,3 +77,12 @@ function ghs_crm_is_blocked( $email ) {
 	$s = $wpdb->get_var( $wpdb->prepare( 'SELECT status FROM ' . GHS_CRM_DB::table_customers() . ' WHERE email = %s LIMIT 1', strtolower( (string) $email ) ) );
 	return in_array( $s, array( 'unsubscribed', 'lost' ), true );
 }
+
+add_action( 'admin_post_ghs_crm_save_task', array( 'GHS_CRM_Tasks_Page', 'handle_save' ) );
+add_action( 'admin_post_ghs_crm_task_action', array( 'GHS_CRM_Tasks_Page', 'handle_action' ) );
+add_action( 'admin_post_ghs_crm_task_settings', array( 'GHS_CRM_Tasks_Page', 'handle_settings' ) );
+
+// Auto tasks (har ghante) aur roz subah 9 baje (Pakistan time) summary email.
+add_action( 'ghs_crm_hourly_sync', array( 'GHS_CRM_Tasks', 'run_auto' ), 20 );
+add_action( 'ghs_crm_daily_summary', array( 'GHS_CRM_Tasks', 'daily_summary' ) );
+add_action( 'init', array( 'GHS_CRM_Tasks', 'ensure_daily_schedule' ) );

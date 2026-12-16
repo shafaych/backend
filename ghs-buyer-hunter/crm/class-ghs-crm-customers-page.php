@@ -219,6 +219,7 @@ class GHS_CRM_Customers_Page {
 		echo '<p>' . esc_html( trim( $c->contact_name . ' | ' . $c->email . ' | ' . $c->phone . ' | ' . $c->city . ' ' . $c->country, ' |' ) ) . ' | ' . esc_html( $c->website ) . '</p>';
 		echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=ghs-crm-pipeline&new=1&customer=' . (int) $id ) ) . '">+ Add deal for this customer</a></p>';
 		echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=ghs-crm-quotes&new=1&customer=' . (int) $id ) ) . '">+ New quote for this customer</a></p>';
+		echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=ghs-crm-tasks&new=1&customer=' . (int) $id ) ) . '">+ Add follow-up task</a></p>';
 		echo '<h3>Add note / call</h3>';
 		?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
