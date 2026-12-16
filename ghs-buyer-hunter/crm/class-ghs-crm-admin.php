@@ -10,6 +10,7 @@ class GHS_CRM_Admin {
 	public static function register_menu() {
 		add_menu_page( 'GHS CRM', 'CRM', self::CAP, 'ghs-crm', array( __CLASS__, 'page_company_info' ), 'dashicons-groups', 58 );
 		add_submenu_page( 'ghs-crm', 'Company Info', 'Company Info', self::CAP, 'ghs-crm', array( __CLASS__, 'page_company_info' ) );
+		add_submenu_page( 'ghs-crm', 'Customers', 'Customers', self::CAP, 'ghs-crm-customers', array( 'GHS_CRM_Customers_Page', 'render' ) );
 	}
 
 	public static function handle_save() {

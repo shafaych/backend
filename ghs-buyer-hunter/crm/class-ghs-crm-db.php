@@ -11,6 +11,16 @@ class GHS_CRM_DB {
 		return $wpdb->prefix . 'ghs_crm_kb';
 	}
 
+	public static function table_customers() {
+		global $wpdb;
+		return $wpdb->prefix . 'ghs_crm_customers';
+	}
+
+	public static function table_timeline() {
+		global $wpdb;
+		return $wpdb->prefix . 'ghs_crm_timeline';
+	}
+
 	public static function maybe_install() {
 		if ( get_option( 'ghs_crm_db_version' ) === GHS_CRM_DB_VERSION ) {
 			return;
@@ -27,6 +37,39 @@ class GHS_CRM_DB {
 			updated_by bigint(20) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id),
 			UNIQUE KEY kb_key (kb_key)
+		) {$charset};" );
+		$c = self::table_customers();
+		dbDelta( "CREATE TABLE {$c} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			company varchar(255) NOT NULL DEFAULT '',
+			contact_name varchar(255) NOT NULL DEFAULT '',
+			email varchar(190) NOT NULL DEFAULT '',
+			phone varchar(64) NOT NULL DEFAULT '',
+			website varchar(255) NOT NULL DEFAULT '',
+			country varchar(100) NOT NULL DEFAULT '',
+			city varchar(100) NOT NULL DEFAULT '',
+			source varchar(32) NOT NULL DEFAULT 'manual',
+			source_ref varchar(64) NOT NULL DEFAULT '',
+			owner varchar(32) NOT NULL DEFAULT 'Shafay',
+			tags varchar(255) NOT NULL DEFAULT '',
+			status varchar(20) NOT NULL DEFAULT 'active',
+			created_at datetime NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY email (email),
+			KEY company (company(100))
+		) {$charset};" );
+		$t = self::table_timeline();
+		dbDelta( "CREATE TABLE {$t} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			customer_id bigint(20) unsigned NOT NULL,
+			type varchar(32) NOT NULL DEFAULT 'note',
+			title varchar(255) NOT NULL DEFAULT '',
+			body longtext NOT NULL,
+			created_at datetime NOT NULL,
+			created_by bigint(20) unsigned NOT NULL DEFAULT 0,
+			PRIMARY KEY  (id),
+			KEY customer_id (customer_id)
 		) {$charset};" );
 		update_option( 'ghs_crm_db_version', GHS_CRM_DB_VERSION );
 	}
