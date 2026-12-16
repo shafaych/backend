@@ -44,6 +44,8 @@ class GHS_CRM_Admin {
 			<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore ?>
 				<div class="notice notice-success is-dismissible"><p>Saved. Knowledge base update ho gaya.</p></div>
 			<?php endif; ?>
+			<p><button type="button" class="button" id="ghs-fill-starter">Fill empty boxes with starter text</button>
+			<span class="description">Khali boxes mein website aur aap ki di hui maloomat se shuruati text bhar deta hai. Phir apni marzi se badlein aur Save dabayein.</span></p>
 			<p>AI sirf yehi information istemal karega. <em>(AI sirf yehi maloomat use karega. Jo yahan nahi likha, wo AI nahi batayega.)</em></p>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -87,6 +89,15 @@ class GHS_CRM_Admin {
 			</form>
 		</div>
 		<script>
+		(function(){
+			var starter=<?php echo wp_json_encode( GHS_CRM_Knowledge::defaults() ); ?>;
+			document.getElementById('ghs-fill-starter').addEventListener('click',function(){
+				Object.keys(starter).forEach(function(k){
+					var el=document.getElementById('kb_'+k);
+					if(el&&!el.value.trim()&&starter[k]){el.value=starter[k];}
+				});
+			});
+		})();
 		(function(){
 			var wrap=document.getElementById('ghs-faq-rows');
 			document.getElementById('ghs-faq-add').addEventListener('click',function(){

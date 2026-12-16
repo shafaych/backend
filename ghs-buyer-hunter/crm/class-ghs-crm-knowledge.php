@@ -25,10 +25,56 @@ class GHS_CRM_Knowledge {
 		);
 	}
 
+	/** Starter text: sirf wohi jo aap ne bataya ya website par saaf likha hai. Check karke Save karein. */
+	public static function defaults() {
+		return array(
+			'about'      => "GHS Custom Gear is a custom sportswear manufacturer based in Sialkot, Pakistan, with 26 years of manufacturing experience (G.H.S. Corporation, registered importer and exporter, member of Sialkot Chamber of Commerce & Industry). Cutting, stitching, printing and quality checks are done in-house. We have delivered over 10,000 orders to buyers in over 25 countries.",
+			'products'   => "Custom team uniforms and jerseys: sublimated and cut-and-sew uniforms for clubs, schools, leagues and brands.
+Custom tracksuits: team and brand tracksuits with your colours, logos and names.
+Custom hoodies: print or embroidery, private label available.
+Custom compression wear: compression shirts, shorts and leggings.
+Custom T-shirts and polos: for teams, events and brands.
+Training wear and warm-up jackets.
+OEM and private-label manufacturing is available. Sports covered: soccer, basketball, American football, baseball, ice hockey, volleyball.",
+			'moq'        => 'Minimum order quantity is 10 pieces per design.',
+			'sample'     => "Samples are paid. A sample is ready in about 7 days. The customer approves a real sample before bulk production starts. Sample cost depends on the design, materials and customization, and is confirmed in the quote.",
+			'bulk_time'  => 'Bulk orders are ready in 7 to 15 days, depending on quantity.',
+			'prices'     => "Public 'from' prices shown on our website (final price depends on design, fabric and quantity):
+Team uniforms and jerseys: from USD 12 per piece
+Tracksuits: from USD 18 per piece
+Hoodies: from USD 15 per piece
+Compression wear: from USD 12 per piece
+T-shirts and polos: from USD 10 per piece",
+			'fabrics'    => 'Performance polyester and mesh constructions (for example breathable polyester for soccer, performance mesh for basketball). Exact fabric is discussed for each project.',
+			'printing'   => 'Full-color sublimation printing, screen printing, embroidery and patches, cut-and-sew manufacturing.',
+			'shipping'   => 'Worldwide door-to-door shipping by DHL or FedEx, with a tracking ID on dispatch. Shipping cost is shared in the quote. Import duties in the buyer's country are not included unless agreed in writing.',
+			'payment'    => 'Bulk production: 30% advance to start, 70% when the order is ready to ship. Payment terms are confirmed in writing with the quote.',
+			'sizes'      => '',
+			'customize'  => 'Own designs, artwork or reference images; fabrics and colours; panel design; sublimation graphic placement; embroidery and patches; player names and numbers; team crests, sponsor artwork and private-label branding; woven labels, neck labels, hangtags and packaging; several products can be mixed in one order.',
+			'do_not_say' => "Never promise a price, discount or free sample that is not in this knowledge base.
+Never promise a delivery date that is not in this knowledge base.
+Never promise guaranteed results or shipping duties.
+Never share internal price ranges unless allowed.",
+		);
+	}
+
+	public static function default_faq() {
+		return array(
+			array( 'q' => 'What information do you need for a quote?', 'a' => 'Product type, quantity, designs or reference images, fabric preferences, customization, size range and delivery destination. You can request a quote even without a final design.' ),
+			array( 'q' => 'Can you make my own design?', 'a' => 'Yes. We manufacture custom sportswear from customer-provided designs, artwork and specifications.' ),
+			array( 'q' => 'Can I get a sample before bulk?', 'a' => 'Yes. Samples are paid and ready in about 7 days. You approve a real sample before bulk production starts.' ),
+			array( 'q' => 'How do you ship?', 'a' => 'Worldwide by DHL or FedEx, door to door, with a tracking ID on dispatch. Shipping cost is shared in the quote.' ),
+		);
+	}
+
 	public static function get( $key, $default = '' ) {
 		global $wpdb;
 		$val = $wpdb->get_var( $wpdb->prepare( 'SELECT kb_value FROM ' . GHS_CRM_DB::table_kb() . ' WHERE kb_key = %s', $key ) );
-		return null === $val ? $default : $val;
+		if ( null === $val ) {
+			$defs = self::defaults();
+			return '' !== $default ? $default : ( $defs[ $key ] ?? '' );
+		}
+		return $val;
 	}
 
 	public static function set( $key, $value ) {
@@ -47,7 +93,12 @@ class GHS_CRM_Knowledge {
 
 	/** @return array of array( 'q' => , 'a' => ) */
 	public static function get_faq() {
-		$list = json_decode( self::get( 'faq', '[]' ), true );
+		global $wpdb;
+		$raw = $wpdb->get_var( $wpdb->prepare( 'SELECT kb_value FROM ' . GHS_CRM_DB::table_kb() . ' WHERE kb_key = %s', 'faq' ) );
+		if ( null === $raw ) {
+			return self::default_faq();
+		}
+		$list = json_decode( $raw, true );
 		return is_array( $list ) ? $list : array();
 	}
 
